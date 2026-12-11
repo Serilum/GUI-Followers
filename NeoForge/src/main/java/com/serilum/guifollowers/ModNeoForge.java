@@ -1,8 +1,8 @@
 package com.serilum.guifollowers;
 
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.guifollowers.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.guifollowers.neoforge.events.NeoForgeFollowerEvent;
 import com.serilum.guifollowers.util.Reference;

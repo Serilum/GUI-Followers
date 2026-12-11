@@ -1,7 +1,7 @@
 package com.serilum.guifollowers.util;
 
-import com.natamus.collective.functions.ConfigFunctions;
-import com.natamus.collective.functions.DataFunctions;
+import com.serilum.collective.functions.ConfigFunctions;
+import com.serilum.collective.functions.DataFunctions;
 import com.serilum.guifollowers.config.ConfigHandler;
 import com.serilum.guifollowers.data.Variables;
 import net.minecraft.world.entity.Entity;

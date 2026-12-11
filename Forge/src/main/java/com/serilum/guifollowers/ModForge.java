@@ -1,7 +1,7 @@
 package com.serilum.guifollowers;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.guifollowers.forge.config.IntegrateForgeConfig;
 import com.serilum.guifollowers.forge.events.ForgeFollowerEvent;
 import com.serilum.guifollowers.util.Reference;

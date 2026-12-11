@@ -2,8 +2,8 @@ package com.serilum.guifollowers.events;
 
 import com.mojang.blaze3d.platform.Window;
 import org.joml.Matrix3x2fStack;
-import com.natamus.collective.functions.ColourFunctions;
-import com.natamus.collective.functions.GUIFunctions;
+import com.serilum.collective.functions.ColourFunctions;
+import com.serilum.collective.functions.GUIFunctions;
 import com.serilum.guifollowers.config.ConfigHandler;
 import com.serilum.guifollowers.data.Variables;
 import com.serilum.guifollowers.util.Util;

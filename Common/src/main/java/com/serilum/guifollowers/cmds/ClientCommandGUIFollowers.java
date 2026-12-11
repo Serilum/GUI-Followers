@@ -1,8 +1,8 @@
 package com.serilum.guifollowers.cmds;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
-import com.natamus.collective.functions.MessageFunctions;
+import net.minecraft.commands.arguments.StringArgument;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.guifollowers.data.Variables;
 import com.serilum.guifollowers.util.Util;
 import net.minecraft.ChatFormatting;
@@ -20,7 +20,7 @@ public class ClientCommandGUIFollowers {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("guifollowers")
-			.requires((iCommandSender) -> iCommandSender.getEntity() instanceof Player)
+			
 			.executes((command) -> {
 				return usage(mc.player);
 			})
@@ -28,9 +28,9 @@ public class ClientCommandGUIFollowers {
 			.executes((command) -> {
 				return hideLookedAtFollower(mc.player);
 			})
-			.then(Commands.argument("name", StringArgumentType.greedyString())
+			.then(Commands.argument("name", StringArgument.greedyString())
 			.executes((command) -> {
-				return hideFollowersByName(mc.player, StringArgumentType.getString(command, "name"));
+				return hideFollowersByName(mc.player, StringArgument.getString(command, "name"));
 			})))
 			.then(Commands.literal("unhide")
 			.executes((command) -> {
