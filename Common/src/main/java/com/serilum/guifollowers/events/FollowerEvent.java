@@ -1,11 +1,13 @@
 package com.serilum.guifollowers.events;
 
+import com.serilum.collective.functions.KeyMappingFunctions;
+import com.serilum.collective.functions.PetFunctions;
 import com.serilum.guifollowers.config.ConfigHandler;
 import com.serilum.guifollowers.data.Variables;
 import com.serilum.guifollowers.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -16,6 +18,10 @@ import java.util.List;
 
 public class FollowerEvent {
 	public static void onPlayerTick() {
+		if (Variables.clearlist_hotkey != null && KeyMappingFunctions.consumePress(Variables.clearlist_hotkey)) {
+			onHotkeyPress();
+		}
+
 		Player player = Minecraft.getInstance().player;
 		if (player == null) {
 			return;
@@ -25,8 +31,8 @@ public class FollowerEvent {
 			return;
 		}
 		
-		Level world = player.level();
-		if (world == null) {
+		Level level = player.level();
+		if (level == null) {
 			return;
 		}
 
@@ -36,50 +42,40 @@ public class FollowerEvent {
 		}
 		
 		Vec3 pvec = player.position();
-		List<Entity> entitiesaround = world.getEntities(player, new AABB(pvec.x-dc, pvec.y-dc, pvec.z-dc, pvec.x+dc, pvec.y+dc, pvec.z+dc));
-		for (Entity ea : entitiesaround) {
-			if (!(ea instanceof TamableAnimal tamableAnimal)) {
+		List<Entity> entitiesAround = level.getEntities(player, new AABB(pvec.x-dc, pvec.y-dc, pvec.z-dc, pvec.x+dc, pvec.y+dc, pvec.z+dc));
+		for (Entity entityAround : entitiesAround) {
+			if (!(entityAround instanceof Mob mob)) {
 				continue;
 			}
 
-			if (!tamableAnimal.isTame()) {
-				continue;
-			}
-			
-			if (!tamableAnimal.isOwnedBy(player)) {
-				continue;
-			}
-			
-			if (Util.isIgnoredEntityType(tamableAnimal)) {
+			if (!Util.isPetOf(mob, player)) {
 				continue;
 			}
 
-			if (tamableAnimal.isInSittingPose()) {
-				if (Util.isHidden(tamableAnimal)) {
-					Util.showFollower(tamableAnimal);
+			if (Util.isIgnoredEntityType(mob)) {
+				continue;
+			}
+
+			if (!PetFunctions.isFollowingOwner(mob)) {
+				if (Util.isHidden(mob)) {
+					Util.showFollower(mob);
 				}
+
+				Util.removeActiveFollower(mob);
 				continue;
 			}
 
-			if (Util.isHidden(tamableAnimal)) {
+			if (Util.isHidden(mob)) {
 				continue;
 			}
 
-			boolean exists = false;
-			for (Entity entity : Variables.activefollowers) {
-				if (entity.getUUID().equals(ea.getUUID())) {
-					exists = true;
-					break;
-				}
-			}
-
-			if (!exists) {
-				Variables.activefollowers.add(ea);
+			if (!Util.isActiveFollower(mob)) {
+				Variables.activefollowers.add(mob);
 			}
 		}
 	}
 	
-	public static void onPlayerLogout(Level world, Player player) {
+	public static void onPlayerLogout(Level level, Player player) {
 		Variables.activefollowers = new ArrayList<Entity>();
 	}
 	
