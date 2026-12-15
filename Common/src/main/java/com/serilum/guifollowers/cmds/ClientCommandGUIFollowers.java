@@ -3,6 +3,7 @@ package com.serilum.guifollowers.cmds;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.natamus.collective.functions.MessageFunctions;
+import com.natamus.collective.functions.PetFunctions;
 import com.serilum.guifollowers.data.Variables;
 import com.serilum.guifollowers.util.Util;
 import net.minecraft.ChatFormatting;
@@ -10,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
@@ -53,13 +54,13 @@ public class ClientCommandGUIFollowers {
 			return 0;
 		}
 
-		if (!(mc.crosshairPickEntity instanceof TamableAnimal tamableAnimal) || !tamableAnimal.isOwnedBy(player) || tamableAnimal.isInSittingPose()) {
+		if (!(mc.crosshairPickEntity instanceof Mob mob) || !Util.isPetOf(mob, player) || !PetFunctions.isFollowingOwner(mob)) {
 			MessageFunctions.sendClientTranslatableMessage(player, "collective.guifollowers.message.notlookingatfollower", ChatFormatting.RED);
 			return 0;
 		}
 
-		Util.hideFollower(tamableAnimal);
-		MessageFunctions.sendClientTranslatableMessage(player, "collective.guifollowers.message.hidden", ChatFormatting.DARK_GREEN, tamableAnimal.getName());
+		Util.hideFollower(mob);
+		MessageFunctions.sendClientTranslatableMessage(player, "collective.guifollowers.message.hidden", ChatFormatting.DARK_GREEN, mob.getName());
 		return 1;
 	}
 

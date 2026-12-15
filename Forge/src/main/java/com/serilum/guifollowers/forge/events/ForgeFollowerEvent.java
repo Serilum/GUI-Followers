@@ -4,7 +4,6 @@ import com.serilum.guifollowers.cmds.ClientCommandGUIFollowers;
 import com.serilum.guifollowers.data.Variables;
 import com.serilum.guifollowers.events.FollowerEvent;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
@@ -30,16 +29,5 @@ public class ForgeFollowerEvent {
 	@SubscribeEvent
 	public static void registerCommands(RegisterClientCommandsEvent e) {
 		ClientCommandGUIFollowers.register(e.getDispatcher());
-	}
-
-	@SubscribeEvent
-	public static void onKey(InputEvent.Key e) {
-		if (e.getAction() != 1) {
-			return;
-		}
-
-		if (Variables.clearlist_hotkey != null && e.getKey() == Variables.clearlist_hotkey.getKey().getValue()) {
-			FollowerEvent.onHotkeyPress();
-		}
 	}
 }

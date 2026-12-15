@@ -2,10 +2,14 @@ package com.serilum.guifollowers.util;
 
 import com.natamus.collective.functions.ConfigFunctions;
 import com.natamus.collective.functions.DataFunctions;
+import com.natamus.collective.functions.PetFunctions;
 import com.serilum.guifollowers.config.ConfigHandler;
 import com.serilum.guifollowers.data.Variables;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.player.Player;
 
 import java.awt.*;
 import java.io.File;
@@ -14,9 +18,40 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class Util {
+	public static boolean isPetOf(Mob mob, Player player) {
+		if (mob instanceof AbstractHorse) {
+			return false;
+		}
+
+		return PetFunctions.isPetOf(mob, player);
+	}
+
+	public static boolean isActiveFollower(Entity entity) {
+		for (Entity activeFollower : Variables.activefollowers) {
+			if (activeFollower.getUUID().equals(entity.getUUID())) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	public static void removeActiveFollower(Entity entity) {
+		List<Entity> activeFollowers = new ArrayList<>();
+
+		for (Entity activeFollower : Variables.activefollowers) {
+			if (!activeFollower.getUUID().equals(entity.getUUID())) {
+				activeFollowers.add(activeFollower);
+			}
+		}
+
+		Variables.activefollowers = activeFollowers;
+	}
+
 	public static boolean isHidden(Entity entity) {
 		return Variables.hiddenFollowers.contains(entity.getUUID());
 	}

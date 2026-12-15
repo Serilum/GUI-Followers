@@ -77,18 +77,17 @@ public class GUIEvent {
 					continue;
 				}
 
-				if (!follower.isAlive() || !(follower instanceof TamableAnimal)) {
+				if (!follower.isAlive()) {
 					toremove.add(follower);
 					continue;
 				}
 
-				TamableAnimal te = (TamableAnimal) follower;
-				if (te.isInSittingPose()) {
+				if (follower instanceof TamableAnimal tamableAnimal && tamableAnimal.isInSittingPose()) {
 					toremove.add(follower);
 					continue;
 				}
 
-				if (Util.isHidden(te) || Util.isIgnoredEntityType(te)) {
+				if (Util.isHidden(follower) || Util.isIgnoredEntityType(follower)) {
 					toremove.add(follower);
 					continue;
 				}
