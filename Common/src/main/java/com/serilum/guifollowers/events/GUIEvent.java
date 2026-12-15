@@ -78,18 +78,17 @@ public class GUIEvent {
 					continue;
 				}
 
-				if (!follower.isAlive() || !(follower instanceof TamableAnimal)) {
+				if (!follower.isAlive()) {
 					toremove.add(follower);
 					continue;
 				}
 
-				TamableAnimal te = (TamableAnimal) follower;
-				if (te.isInSittingPose()) {
+				if (follower instanceof TamableAnimal tamableAnimal && tamableAnimal.isInSittingPose()) {
 					toremove.add(follower);
 					continue;
 				}
 
-				if (Util.isHidden(te) || Util.isIgnoredEntityType(te)) {
+				if (Util.isHidden(follower) || Util.isIgnoredEntityType(follower)) {
 					toremove.add(follower);
 					continue;
 				}
@@ -112,7 +111,7 @@ public class GUIEvent {
 				}
 
 				if (ConfigHandler.showWolfArmour) {
-					int armourPercentage = Util.getBodyArmourDurabilityPercentage(te);
+					int armourPercentage = Util.getBodyArmourDurabilityPercentage(follower);
 					if (armourPercentage >= 0) {
 						follower_string = follower_string + ConfigHandler.wolfArmourFormat.replaceAll("<armour>", armourPercentage + "");
 					}
