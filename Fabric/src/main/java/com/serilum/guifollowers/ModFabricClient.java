@@ -2,7 +2,6 @@ package com.serilum.guifollowers;
 
 import com.natamus.collective.check.ShouldLoadCheck;
 import com.natamus.collective.fabric.callbacks.CollectivePlayerEvents;
-import com.serilum.guifollowers.data.Variables;
 import com.serilum.guifollowers.events.FollowerEvent;
 import com.serilum.guifollowers.fabric.cmds.FabricClientCommandGUIFollowers;
 import com.serilum.guifollowers.util.Reference;
@@ -27,16 +26,11 @@ public class ModFabricClient implements ClientModInitializer {
 		ModCommon.registerHotkeys();
 
 		ClientTickEvents.END_CLIENT_TICK.register((Minecraft client) -> {
-			while (Variables.clearlist_hotkey.isDown()) {
-				FollowerEvent.onHotkeyPress();
-				Variables.clearlist_hotkey.setDown(false);
-			}
-			
 			FollowerEvent.onPlayerTick(client);
 		});
 		
-		CollectivePlayerEvents.PLAYER_LOGGED_OUT.register((Level world, Player player) -> {
-			FollowerEvent.onPlayerLogout(world, player);
+		CollectivePlayerEvents.PLAYER_LOGGED_OUT.register((Level level, Player player) -> {
+			FollowerEvent.onPlayerLogout(level, player);
 		});
 
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
