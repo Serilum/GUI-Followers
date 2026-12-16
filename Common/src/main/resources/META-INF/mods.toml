@@ -6,7 +6,7 @@ logoFile="icon.png"
 
 [[mods]]
 modId="guifollowers"
-version="5.2"
+version="5.3"
 displayName="GUI Followers"
 displayURL="https://serilum.com/mod/gui-followers"
 authors="Serilum"
@@ -23,7 +23,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
     modId="collective"
     type="required"
     mandatory=true
-    versionRange="[8.99,)"
+    versionRange="[9.1,)"
     ordering="NONE"
     side="BOTH"
 
