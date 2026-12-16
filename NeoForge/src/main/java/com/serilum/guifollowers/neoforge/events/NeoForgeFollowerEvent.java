@@ -1,8 +1,8 @@
 package com.serilum.guifollowers.neoforge.events;
 
 import com.serilum.guifollowers.cmds.ClientCommandGUIFollowers;
-import com.serilum.guifollowers.data.Variables;
 import com.serilum.guifollowers.events.FollowerEvent;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
@@ -13,7 +13,7 @@ public class NeoForgeFollowerEvent {
 	@SubscribeEvent
 	public static void onPlayerTick(ClientTickEvent.Pre e) {
 
-		FollowerEvent.onPlayerTick(Variables.mc);
+		FollowerEvent.onPlayerTick(Minecraft.getInstance());
 	}
 
 	@SubscribeEvent

@@ -1,8 +1,8 @@
 package com.serilum.guifollowers.forge.events;
 
 import com.serilum.guifollowers.cmds.ClientCommandGUIFollowers;
-import com.serilum.guifollowers.data.Variables;
 import com.serilum.guifollowers.events.FollowerEvent;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
@@ -17,7 +17,7 @@ public class ForgeFollowerEvent {
 			return;
 		}
 
-		FollowerEvent.onPlayerTick(Variables.mc);
+		FollowerEvent.onPlayerTick(Minecraft.getInstance());
 	}
 
 	@SubscribeEvent
